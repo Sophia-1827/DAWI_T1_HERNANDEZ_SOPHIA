@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de trabajador</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+
+<h1 class="mb-4">Registro / edicion de trabajador</h1>
+
+<form th:action="@{${ruta}}" th:object="${trabajador}" method="post" class="col-md-6">
+
+  <input type="hidden" th:field="*{id}">
+
+  <div class="mb-3">
+    <label class="form-label">Nombres</label>
+    <input type="text" class="form-control" th:field="*{nombres}" required>
+    <span class="text-danger" th:if="${#fields.hasErrors('nombres')}" th:errors="*{nombres}"></span>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Apellidos</label>
+    <input type="text" class="form-control" th:field="*{apellidos}" required>
+    <span class="text-danger" th:if="${#fields.hasErrors('apellidos')}" th:errors="*{apellidos}"></span>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Cargo</label>
+    <input type="text" class="form-control" th:field="*{cargo}" required>
+    <span class="text-danger" th:if="${#fields.hasErrors('cargo')}" th:errors="*{cargo}"></span>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Salario</label>
+    <input type="number" step="0.01" class="form-control" th:field="*{salario}" required>
+    <span class="text-danger" th:if="${#fields.hasErrors('salario')}" th:errors="*{salario}"></span>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Estado</label>
+    <select class="form-control" th:field="*{estado}" required>
+      <option value="">Seleccione...</option>
+      <option value="Activo">Activo</option>
+      <option value="Inactivo">Inactivo</option>
+    </select>
+    <span class="text-danger" th:if="${#fields.hasErrors('estado')}" th:errors="*{estado}"></span>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Guardar</button>
+  <a href="/trabajador/listado" class="btn btn-secondary">Cancelar</a>
+</form>
+
+</body>
+</html>
